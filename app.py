@@ -5,7 +5,8 @@ import os
 app = Flask(__name__)
 
 # Load trained ML model
-model = pickle.load(open("rf_model.pkl", "rb"))
+model_path = os.path.join(os.path.dirname(__file__), "rf_model.pkl")
+model = pickle.load(open(model_path, "rb"))
 
 # Home page (form page)
 @app.route("/")
